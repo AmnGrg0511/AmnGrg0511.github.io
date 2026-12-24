@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
 
-// Static-export metadata route — emitted as /portfolio/sitemap.xml.
-const site = "https://amngrg0511.github.io/portfolio";
+// Static-export metadata route — emitted as /sitemap.xml.
+const site = "https://amngrg0511.github.io";
 
 // required for output: "export" (route uses a runtime value)
 export const dynamic = "force-static";

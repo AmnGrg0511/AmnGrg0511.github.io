@@ -1,8 +1,8 @@
 # Portfolio
 
-Personal portfolio of [Aman Garg](https://linkedin.com/in/aman-garg-05) — dark, minimal, and data-driven. Live at **https://amngrg0511.github.io/portfolio**.
+Personal portfolio of [Aman Garg](https://linkedin.com/in/aman-garg-05) — dark, minimal, and data-driven. Live at **https://amngrg0511.github.io**.
 
-![Portfolio](https://amngrg0511.github.io/portfolio/opengraph-image?43f74e0a987b71bd)
+![Portfolio](https://amngrg0511.github.io/opengraph-image)
 
 ## Stack
 
@@ -34,4 +34,4 @@ Flow: edit `src/content/*` → open a PR (CI runs lint + build) → merge to `ma
 
 ## Deployment
 
-GitHub Actions deploys the static export to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`). `basePath: "/portfolio"` is set in `next.config.ts` — see [AGENTS.md](AGENTS.md) for the constraints that keep the export working.
+GitHub Actions deploys the static export to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`). The repo is named `AmnGrg0511.github.io`, so Pages serves it at the domain root (`https://amngrg0511.github.io/`) — see [AGENTS.md](AGENTS.md) for the constraints that keep the export working.

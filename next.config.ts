@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static export for GitHub Pages. See AGENTS.md — do not remove these.
+  // Static export for GitHub Pages — the user site (AmnGrg0511.github.io
+  // repo) serves from the root; no basePath. See AGENTS.md.
   output: "export",
-  basePath: "/portfolio",
   images: {
     unoptimized: true,
   },

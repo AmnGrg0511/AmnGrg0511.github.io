@@ -69,7 +69,14 @@ export function ScrollReturn() {
     const cameFromOutside = (() => {
       if (!document.referrer) return false;
       try {
-        return !new URL(document.referrer).pathname.startsWith("/portfolio");
+        const ref = new URL(document.referrer);
+        // our own pages live on this origin at "/" and "/works/*"; anything
+        // else — Grace's /grace/, Vercel (another origin with its own "/"),
+        // external sites — is a departure from outside
+        const isOwnPage =
+          ref.origin === location.origin &&
+          (ref.pathname === "/" || ref.pathname.startsWith("/works"));
+        return !isOwnPage;
       } catch {
         return false;
       }

@@ -15,7 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Non-obvious constraints
 
-- This deploys to GitHub Pages as a **static export**: `next.config.ts` must keep `output: "export"`, `images.unoptimized: true`, and `basePath: "/portfolio"`. Server-only features (ISR, API routes, route handlers, dynamic routes without `generateStaticParams`) are unavailable. Note: `cacheComponents`/PPR also break export mode ("PPR cannot be enabled in export mode"). `metadata.icons` URLs do **not** get basePath applied — spell out `/portfolio/...` (see `src/app/layout.tsx`).
+- This deploys to GitHub Pages as the **user site** at `https://amngrg0511.github.io/` (served from the root by the `AmnGrg0511.github.io` repo — no `basePath`). `next.config.ts` must keep `output: "export"` and `images.unoptimized: true`. Server-only features (ISR, API routes, route handlers, dynamic routes without `generateStaticParams`) are unavailable. Note: `cacheComponents`/PPR also break export mode ("PPR cannot be enabled in export mode"). `metadata.icons` URLs are used verbatim — keep them root-relative; if a basePath is ever added, icon URLs do **not** get it automatically.
 - Tailwind v4 config lives in CSS (`@theme` in `src/app/globals.css`), not `tailwind.config.js`.
 - Animations import from `motion/react` — this is Motion (formerly framer-motion). Do not add `framer-motion` back.
 - Deploy runs via GitHub Actions on push to `main` (`.github/workflows/deploy.yml`). Do not reintroduce `gh-pages` CLI publishing.
