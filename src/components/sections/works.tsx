@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { Section } from "@/components/section";
@@ -9,6 +10,7 @@ import { BrandMark } from "@/components/simple-icon";
 import { projects, type Project } from "@/content/projects";
 import { item } from "@/lib/motion";
 import { cn } from "@/lib/cn";
+import graceLogo from "@/assets/grace.png";
 
 const statusStyles: Record<NonNullable<Project["status"]>, string> = {
   live: "text-accent",
@@ -34,6 +36,8 @@ const techSlugs: Record<string, string> = {
   Shell: "gnubash",
 };
 
+const projectLogos = { grace: graceLogo } as const;
+
 export function Works() {
   return (
     <Section id="works" index={2} title="works">
@@ -49,6 +53,16 @@ export function Works() {
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 items-center gap-3">
+                {/* real project logos only — others aren't built yet */}
+                {project.logo && (
+                  <Image
+                    src={projectLogos[project.logo]}
+                    alt={project.name}
+                    width={32}
+                    height={32}
+                    className="shrink-0 rounded-md object-contain"
+                  />
+                )}
                 <h3 className="truncate font-semibold">
                   {/* stretched link: covers the whole card; icon anchors sit
                       above it (z-20) so they remain individually clickable */}

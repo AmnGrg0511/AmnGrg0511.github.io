@@ -13,6 +13,8 @@ export type Project = {
   repoUrl?: string;
   featured?: boolean;
   status?: "live" | "building" | "planned";
+  // real project logo, when one exists (owner-supplied asset key)
+  logo?: "grace";
 };
 
 export const projects: Project[] = [
@@ -22,9 +24,11 @@ export const projects: Project[] = [
     description:
       "Production-grade agent CLI that learns — ~21,000 lines of Rust, no framework, no async runtime, single binary, forbid(unsafe_code). Gives AI assistants the context, tooling, and guardrails to do real engineering work reliably.",
     tech: ["Rust"],
+    liveUrl: "https://amngrg0511.github.io/grace",
     repoUrl: "https://github.com/AmnGrg0511/grace",
     featured: true,
     status: "live",
+    logo: "grace",
   },
   {
     name: "Sidecar",
