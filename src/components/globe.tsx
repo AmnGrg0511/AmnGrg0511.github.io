@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion, useScroll, useTransform, motion } from "motion/react";
 import { profile } from "@/content/profile";
+import { cn } from "@/lib/cn";
 import { landDots } from "@/lib/land-dots";
 
 // Hand-rolled Canvas 2D dot-matrix globe — real 3D math, no library.
@@ -62,17 +63,24 @@ const coordsLabel = `${LAT0.toFixed(2)}° N · ${LON0.toFixed(2)}° E — ${prof
 
 const BUCKETS = 4;
 // near-side dots are brighter; the whole layer stays deliberately faint
-const ALPHAS = [0.16, 0.26, 0.36, 0.48];
+const ALPHAS = [0.10, 0.17, 0.24, 0.32];
 const DOT_SIZE = 1.9;
+
+const PIN_X = 0.68; // pin anchor (fractions of the viewport)
+const PIN_Y = 0.55;
+const PIN_READY_AT = 0.78; // scroll progress where the pin starts to fade in
+const HOVER_RADIUS = 40; // px around the pin that reveals the coordinates
 
 export function Globe() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  const labelOpacity = useTransform(scrollYProgress, [0.86, 0.97], [0, 1]);
   // the pin appears as the globe finishes turning to the owner's location
-  const pinOpacity = useTransform(scrollYProgress, [0.78, 0.86], [0, 1]);
+  const pinOpacity = useTransform(scrollYProgress, [PIN_READY_AT, 0.86], [0, 1]);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [hoverCoords, setHoverCoords] = useState(false);
+  const hoverRef = useRef(false);
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -113,7 +121,7 @@ export function Globe() {
       // atmosphere glow behind the sphere
       const glow = ctx.createRadialGradient(c, c, R * 0.78, c, c, R * 1.22);
       glow.addColorStop(0, `rgba(${r},${g},${b},0)`);
-      glow.addColorStop(0.7, `rgba(${r},${g},${b},0.08)`);
+      glow.addColorStop(0.7, `rgba(${r},${g},${b},0.06)`);
       glow.addColorStop(1, `rgba(${r},${g},${b},0)`);
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -121,7 +129,7 @@ export function Globe() {
       ctx.fill();
 
       // faint limb
-      ctx.strokeStyle = `rgba(${r},${g},${b},0.16)`;
+      ctx.strokeStyle = `rgba(${r},${g},${b},0.12)`;
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(c, c, R, 0, Math.PI * 2);
@@ -168,7 +176,7 @@ export function Globe() {
         if (z > 0) {
           const x = c + R * bb;
           const y = c - R * (oz * cosP - a * sinP);
-          ctx.fillStyle = `rgba(${r},${g},${b},${(0.3 + 0.5 * z).toFixed(3)})`;
+          ctx.fillStyle = `rgba(${r},${g},${b},${(0.2 + 0.33 * z).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(x, y, 3.2, 0, Math.PI * 2);
           ctx.fill();
@@ -236,6 +244,45 @@ export function Globe() {
     };
   }, [reduceMotion, scrollYProgress]);
 
+  // coordinates appear only while hovering the pin (window-level pointer
+  // tracking: the decorative layer sits under the z-10 content, so the pin
+  // itself cannot be a DOM hover target)
+  useEffect(() => {
+    const setHover = (next: boolean) => {
+      if (hoverRef.current === next) return;
+      hoverRef.current = next;
+      setHoverCoords(next);
+    };
+    const evaluate = () => {
+      const pos = lastPointer.current;
+      if (!pos) return setHover(false);
+      const ready = !!reduceMotion || scrollYProgress.get() >= PIN_READY_AT;
+      const dx = pos.x - window.innerWidth * PIN_X;
+      const dy = pos.y - window.innerHeight * PIN_Y;
+      setHover(ready && dx * dx + dy * dy <= HOVER_RADIUS * HOVER_RADIUS);
+    };
+    const onMove = (e: PointerEvent) => {
+      lastPointer.current = { x: e.clientX, y: e.clientY };
+      evaluate();
+    };
+    const onLeave = () => {
+      lastPointer.current = null;
+      setHover(false);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    window.addEventListener("blur", onLeave);
+    const unsub = scrollYProgress.on("change", evaluate);
+
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("blur", onLeave);
+      unsub();
+    };
+  }, [reduceMotion, scrollYProgress]);
+
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* translucent scrim: theme background over the globe */}
@@ -263,12 +310,14 @@ export function Globe() {
           />
         </svg>
       </motion.div>
-      <motion.p
-        style={reduceMotion ? { opacity: 1 } : { opacity: labelOpacity }}
-        className="absolute left-[68%] top-[calc(55%+56px)] -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-muted sm:text-xs"
+      <p
+        className={cn(
+          "absolute left-[68%] top-[calc(55%+56px)] -translate-x-1/2 whitespace-nowrap font-mono text-[10px] text-muted transition-opacity duration-200 motion-reduce:transition-none sm:text-xs",
+          hoverCoords ? "opacity-100" : "opacity-0"
+        )}
       >
         {coordsLabel}
-      </motion.p>
+      </p>
     </div>
   );
 }
