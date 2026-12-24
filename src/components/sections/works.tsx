@@ -8,7 +8,7 @@ import { Section } from "@/components/section";
 import { GithubIcon } from "@/components/brand-icons";
 import { BrandMark } from "@/components/simple-icon";
 import { projects, type Project } from "@/content/projects";
-import { item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import graceLogo from "@/assets/grace.png";
 
@@ -39,6 +39,7 @@ const techSlugs: Record<string, string> = {
 const projectLogos = { grace: graceLogo } as const;
 
 export function Works() {
+  const { item } = useRevealVariants();
   return (
     <Section id="works" index={2} title="works">
       <div className="grid gap-5 sm:grid-cols-2">

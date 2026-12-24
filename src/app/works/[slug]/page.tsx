@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/brand-icons";
+import { BackLink } from "./back-link";
 import { projects, type Project } from "@/content/projects";
 import graceLogo from "@/assets/grace.png";
 
@@ -46,12 +46,7 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
   return (
     <main className="relative z-10 mx-auto w-full max-w-3xl px-6 py-16 sm:px-10 sm:py-24">
       <div>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-accent"
-        >
-          <ArrowLeft size={14} /> back
-        </Link>
+        <BackLink />
 
         <div className="mt-10 flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">

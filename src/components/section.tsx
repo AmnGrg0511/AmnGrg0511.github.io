@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { container, item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 
 export function Section({
   id,
@@ -14,6 +14,7 @@ export function Section({
   title: string;
   children: React.ReactNode;
 }) {
+  const { container, item } = useRevealVariants();
   return (
     <section id={id} className="scroll-mt-24 py-16 sm:py-24">
       <motion.div

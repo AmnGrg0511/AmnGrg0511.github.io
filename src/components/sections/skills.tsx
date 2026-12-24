@@ -4,9 +4,10 @@ import { motion } from "motion/react";
 import { Section } from "@/components/section";
 import { BrandMark } from "@/components/simple-icon";
 import { skills } from "@/content/skills";
-import { item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 
 export function Skills() {
+  const { item } = useRevealVariants();
   return (
     <Section id="skills" index={4} title="skills">
       <div className="space-y-8">

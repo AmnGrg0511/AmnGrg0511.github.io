@@ -6,12 +6,13 @@ import { ExternalLink } from "lucide-react";
 import { Section } from "@/components/section";
 import { BrandMark } from "@/components/simple-icon";
 import { cpProfiles, achievements } from "@/content/cp";
-import { item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 import atcoderLogo from "@/assets/atcoder.png";
 
 const platformLogos = { atcoder: atcoderLogo } as const;
 
 export function CP() {
+  const { item } = useRevealVariants();
   return (
     <Section id="cp" index={5} title="competitive programming">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -4,9 +4,10 @@ import { motion } from "motion/react";
 import { Section } from "@/components/section";
 import { EmptyState } from "@/components/empty-state";
 import { blogs, blogPlatforms } from "@/content/blogs";
-import { item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 
 export function Blogs() {
+  const { item } = useRevealVariants();
   if (blogs.length === 0) {
     return (
       <Section id="blogs" index={6} title="blogs">

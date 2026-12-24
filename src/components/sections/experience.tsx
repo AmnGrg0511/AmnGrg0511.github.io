@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { Section } from "@/components/section";
 import { experience } from "@/content/experience";
-import { item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 import siemensLogo from "@/assets/siemens.png";
 import enterpretLogo from "@/assets/enterpret.png";
 
@@ -16,6 +16,7 @@ const logos = {
 } as const;
 
 export function Experience() {
+  const { item } = useRevealVariants();
   return (
     <Section id="experience" index={3} title="experience">
       <ol className="relative space-y-10 border-l border-border pl-8">

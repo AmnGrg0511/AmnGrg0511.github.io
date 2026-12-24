@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { Section } from "@/components/section";
 import { education } from "@/content/education";
-import { item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 import nitkLogo from "@/assets/nitkurukshetra.png";
 import gvsLogo from "@/assets/greenvalley.png";
 
@@ -16,6 +16,7 @@ const logos = {
 } as const;
 
 export function Education() {
+  const { item } = useRevealVariants();
   return (
     <Section id="education" index={7} title="education">
       <ol className="relative space-y-10 border-l border-border pl-8">

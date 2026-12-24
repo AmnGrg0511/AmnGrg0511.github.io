@@ -6,10 +6,11 @@ import { ArrowDown, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { profile } from "@/content/profile";
 import { Typewriter } from "@/components/typewriter";
-import { container, item } from "@/lib/motion";
+import { useRevealVariants } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 
 export function About() {
+  const { container, item } = useRevealVariants();
   // fade the scroll cue out once the page starts scrolling
   const [scrolled, setScrolled] = useState(false);
 
