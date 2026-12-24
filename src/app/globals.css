@@ -112,3 +112,9 @@ body {
   transform-origin: center;
   animation: globe-ping 2.4s ease-out infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-ping {
+    animation: none;
+  }
+}
